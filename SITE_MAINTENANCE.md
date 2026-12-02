@@ -8,6 +8,7 @@
 - Cloudflare Pages 项目：`zncu-photo`
 - 本地项目：`D:\Claude_gc\photography-home`
 - 原始照片：`D:\Nikon z30\zfc`
+- Lightroom 导出：`D:\lr 导出作品`，与原目录一起导入。新增相册可用 `YYYYMMDD相册名称`，或在导入脚本的 `LR_ALBUM_DATES` 中指定日期。
 - 技术栈：Hexo 8.1.2 + NexT 8.29.0，Scheme 为 Muse
 - 内容形式：每个照片文件夹对应一篇摄影日志
 - 永久链接：`/album/YYYYMMDD/`
@@ -120,7 +121,7 @@ EXCLUDED_PHOTO_TITLES = {
 
 - 不生成公开图片；
 - 不写入摄影日志；
-- 只把相对于 `zfc` 的路径记录到本地 manifest；
+- 只在 manifest 记录排除总数；
 - 发布检查会再次扫描 HTML、CSS、JS、JSON 和 XML。
 
 绝对不要直接部署原始照片目录，也不要绕过 `npm run check`。

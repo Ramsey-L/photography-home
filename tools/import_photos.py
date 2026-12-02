@@ -12,6 +12,7 @@ from PIL import Image, ImageOps
 
 
 SOURCE_ROOT = Path(os.environ.get("PHOTO_SOURCE", r"D:\Nikon z30\zfc"))
+LR_ROOT = Path(os.environ.get("PHOTO_LR_SOURCE", r"D:\lr 导出作品"))
 SITE_ROOT = Path(__file__).resolve().parents[1]
 IMAGE_ROOT = SITE_ROOT / "source" / "images" / "albums"
 POST_ROOT = SITE_ROOT / "source" / "_posts"
@@ -33,9 +34,17 @@ EXCLUDED_PHOTO_TITLES = {
 }
 ROLL_DATE_OVERRIDES = {
     "20260703": "2026.07.02–07.04",
+    "20261002": "2026.10.02–10.05",
 }
 ROLL_PLACE_OVERRIDES = {
     "20260721": "嘉定第二日",
+}
+LR_ALBUM_DATES = {
+    "未命名导出": "20260925",
+    "第一次尝试": "20260926",
+    "厦门之旅": "20261002",
+    "秋日下午": "20261031",
+    "杭州一日": "20261121",
 }
 
 
@@ -131,9 +140,50 @@ def exif_summary(image: Image.Image, path: Path) -> dict[str, str]:
     }
 
 
-def image_key(path: Path) -> str:
-    relative = path.relative_to(SOURCE_ROOT).as_posix().encode("utf-8")
-    return hashlib.sha1(relative).hexdigest()[:12]
+def image_key(path: Path, from_lr: bool) -> str:
+    root = LR_ROOT if from_lr else SOURCE_ROOT
+    relative = path.relative_to(root).as_posix()
+    if from_lr:
+        relative = f"lightroom/{relative}"
+    return hashlib.sha1(relative.encode("utf-8")).hexdigest()[:12]
+
+
+def photo_files(folder: Path) -> list[Path]:
+    return sorted(
+        (path for path in folder.iterdir() if path.is_file() and path.suffix.lower() in IMAGE_EXTENSIONS),
+        key=natural_sort_key,
+    )
+
+
+def input_albums() -> list[tuple[str, Path, bool]]:
+    entries = [(folder.name, folder, False) for folder in sorted(SOURCE_ROOT.iterdir()) if folder.is_dir()]
+    if LR_ROOT.exists():
+        exports = []
+        for folder in LR_ROOT.iterdir():
+            if not folder.is_dir() or not photo_files(folder):
+                continue
+            date_prefix = LR_ALBUM_DATES.get(folder.name, "")
+            exports.append((date_prefix + folder.name, folder, True))
+        entries.extend(sorted(exports))
+    ids = [album_id(name) for name, _, _ in entries]
+    if len(ids) != len(set(ids)):
+        raise ValueError("相册日期重复，请先为相册指定不同的日期")
+    return entries
+
+
+def capture_key(path: Path) -> tuple[str, str] | None:
+    with Image.open(path) as image:
+        exif = image.getexif()
+        model = str(exif.get(272) or "").strip().casefold()
+        taken = str(exif.get_ifd(34665).get(36867) or "").strip()
+    if model and taken:
+        return model, taken
+    return None
+
+
+def file_digest(path: Path) -> bytes:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").digest()
 
 
 def save_variant(source: Path, target: Path, max_width: int, quality: int) -> tuple[int, int]:
@@ -262,6 +312,21 @@ def remove_stale_files(expected_images: set[Path], expected_posts: set[Path]) ->
 def main() -> None:
     if not SOURCE_ROOT.exists():
         raise FileNotFoundError(f"照片目录不存在: {SOURCE_ROOT}")
+    if not LR_ROOT.is_dir():
+        raise FileNotFoundError(f"Lightroom 导出目录不存在: {LR_ROOT}")
+
+    entries = input_albums()
+    hidden_originals = [
+        path for _, folder, from_lr in entries if not from_lr
+        for path in photo_files(folder) if not keep_photo(path, folder.name)
+    ]
+    hidden_captures = {key for path in hidden_originals if (key := capture_key(path))}
+    lr_sizes = {
+        path.stat().st_size for _, folder, from_lr in entries if from_lr
+        for path in photo_files(folder)
+    }
+    seen_digests: set[bytes] = set()
+    duplicates = 0
 
     IMAGE_ROOT.mkdir(parents=True, exist_ok=True)
     POST_ROOT.mkdir(parents=True, exist_ok=True)
@@ -270,24 +335,26 @@ def main() -> None:
     EXPLORE_DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
 
     albums: list[dict[str, object]] = []
-    excluded: list[str] = []
+    excluded = 0
     expected_images: set[Path] = set()
     expected_posts: set[Path] = set()
     about_cover: dict[str, object] | None = None
 
-    for folder in sorted(path for path in SOURCE_ROOT.iterdir() if path.is_dir()):
-        ident = album_id(folder.name)
-        place = album_place(folder.name)
+    for name, folder, from_lr in entries:
+        ident = album_id(name)
+        place = album_place(name)
         album_photos: list[dict[str, object]] = []
-        files = sorted(
-            (path for path in folder.iterdir() if path.suffix.lower() in IMAGE_EXTENSIONS),
-            key=natural_sort_key,
-        )
-        for source in files:
-            if not keep_photo(source, folder.name):
-                excluded.append(str(source.relative_to(SOURCE_ROOT)))
+        for source in photo_files(folder):
+            if not keep_photo(source, name) or (from_lr and capture_key(source) in hidden_captures):
+                excluded += 1
                 continue
-            key = image_key(source)
+            if from_lr or source.stat().st_size in lr_sizes:
+                digest = file_digest(source)
+                if from_lr and digest in seen_digests:
+                    duplicates += 1
+                    continue
+                seen_digests.add(digest)
+            key = image_key(source, from_lr)
             target = IMAGE_ROOT / ident / f"{key}.jpg"
             thumb = IMAGE_ROOT / ident / "thumbs" / f"{key}.jpg"
             width, height = save_variant(source, target, MAX_DISPLAY_WIDTH, DISPLAY_QUALITY)
@@ -342,7 +409,7 @@ def main() -> None:
             }
             for album in albums
         ],
-        "excluded": excluded,
+        "excludedCount": excluded,
     }
     MANIFEST_PATH.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -367,7 +434,7 @@ def main() -> None:
         json.dumps(explore_data, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
-    print(f"albums={len(albums)} public_photos={sum(len(album['photos']) for album in albums)} excluded={len(excluded)}")
+    print(f"albums={len(albums)} public_photos={sum(len(album['photos']) for album in albums)} excluded={excluded} duplicates={duplicates}")
     for album in albums:
         print(f"{album['id']} {album['place']}: {len(album['photos'])}")
 

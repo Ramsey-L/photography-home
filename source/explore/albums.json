@@ -1,5 +1,65 @@
 [
   {
+    "id": "20261121",
+    "title": "杭州一日",
+    "date": "2026.11.21",
+    "photos": 4,
+    "route": "/album/20261121/",
+    "cover": "/images/albums/20261121/thumbs/461651fb8616.jpg",
+    "reveal": {
+      "image": "/images/albums/20261121/thumbs/27293f88802b.jpg",
+      "caption": "泛舟西湖 · f/11 · 1/200s · ISO 100 · 72mm"
+    }
+  },
+  {
+    "id": "20261031",
+    "title": "秋日下午",
+    "date": "2026.10.31",
+    "photos": 4,
+    "route": "/album/20261031/",
+    "cover": "/images/albums/20261031/thumbs/03ba5b264e98.jpg",
+    "reveal": {
+      "image": "/images/albums/20261031/thumbs/340501d32c71.jpg",
+      "caption": "叶 · 1/1000s · ISO 100 · 35mm"
+    }
+  },
+  {
+    "id": "20261002",
+    "title": "厦门之旅",
+    "date": "2026.10.02–10.05",
+    "photos": 14,
+    "route": "/album/20261002/",
+    "cover": "/images/albums/20261002/thumbs/3d8d9d87a47e.jpg",
+    "reveal": {
+      "image": "/images/albums/20261002/thumbs/90ce91e22485.jpg",
+      "caption": "千佛应身 · f/5 · 1/500s · ISO 100 · 91mm"
+    }
+  },
+  {
+    "id": "20260926",
+    "title": "第一次尝试",
+    "date": "2026.09.26",
+    "photos": 8,
+    "route": "/album/20260926/",
+    "cover": "/images/albums/20260926/thumbs/0a9a16e46226.jpg",
+    "reveal": {
+      "image": "/images/albums/20260926/thumbs/0e3906a2a724.jpg",
+      "caption": "乍浦路桥 · f/9 · 1/250s · ISO 140 · 43mm"
+    }
+  },
+  {
+    "id": "20260925",
+    "title": "未命名导出",
+    "date": "2026.09.25",
+    "photos": 1,
+    "route": "/album/20260925/",
+    "cover": "/images/albums/20260925/thumbs/0f1570d94fed.jpg",
+    "reveal": {
+      "image": "/images/albums/20260925/thumbs/0f1570d94fed.jpg",
+      "caption": "DSC_3678 · f/5 · 1/1600s · ISO 100 · 30mm"
+    }
+  },
+  {
     "id": "20260905",
     "title": "南翔古镇",
     "date": "2026.09.05",
@@ -17,7 +77,11 @@
     "date": "2026.09.04",
     "photos": 8,
     "route": "/album/20260904/",
-    "cover": "/images/albums/20260904/thumbs/273201bf7664.jpg"
+    "cover": "/images/albums/20260904/thumbs/273201bf7664.jpg",
+    "reveal": {
+      "image": "/images/albums/20260904/thumbs/b06afe485b22.jpg",
+      "caption": "2 · f/11 · 1/250s · ISO 100 · 26mm"
+    }
   },
   {
     "id": "20260831",
@@ -37,7 +101,11 @@
     "date": "2026.08.09",
     "photos": 11,
     "route": "/album/20260809/",
-    "cover": "/images/albums/20260809/thumbs/0817e1633adb.jpg"
+    "cover": "/images/albums/20260809/thumbs/0817e1633adb.jpg",
+    "reveal": {
+      "image": "/images/albums/20260809/thumbs/af650cbdaae7.jpg",
+      "caption": "海迪之腚 · f/7.1 · 1/400s · ISO 100 · 50mm"
+    }
   },
   {
     "id": "20260730",
@@ -45,7 +113,11 @@
     "date": "2026.07.30",
     "photos": 2,
     "route": "/album/20260730/",
-    "cover": "/images/albums/20260730/thumbs/8da52485e589.jpg"
+    "cover": "/images/albums/20260730/thumbs/8da52485e589.jpg",
+    "reveal": {
+      "image": "/images/albums/20260730/thumbs/2e17a7efbd4f.jpg",
+      "caption": "飞机四 · f/6.3 · 1/125s · ISO 100 · 250mm"
+    }
   },
   {
     "id": "20260721",
@@ -53,7 +125,11 @@
     "date": "2026.07.21",
     "photos": 6,
     "route": "/album/20260721/",
-    "cover": "/images/albums/20260721/thumbs/ca6f1f4e77e9.jpg"
+    "cover": "/images/albums/20260721/thumbs/ca6f1f4e77e9.jpg",
+    "reveal": {
+      "image": "/images/albums/20260721/thumbs/847c4aec37f3.jpg",
+      "caption": "操场1 · f/11 · 1/100s · ISO 100 · 16mm"
+    }
   },
   {
     "id": "20260703",
@@ -85,7 +161,11 @@
     "date": "2026.06.26",
     "photos": 6,
     "route": "/album/20260626/",
-    "cover": "/images/albums/20260626/thumbs/3134768c416a.jpg"
+    "cover": "/images/albums/20260626/thumbs/3134768c416a.jpg",
+    "reveal": {
+      "image": "/images/albums/20260626/thumbs/269afcbc736e.jpg",
+      "caption": "世界会客厅 · f/14 · 1/160s · ISO 100 · 125mm"
+    }
   },
   {
     "id": "20260607",
@@ -93,7 +173,11 @@
     "date": "2026.06.07",
     "photos": 47,
     "route": "/album/20260607/",
-    "cover": "/images/albums/20260607/thumbs/effe9599f76d.jpg"
+    "cover": "/images/albums/20260607/thumbs/effe9599f76d.jpg",
+    "reveal": {
+      "image": "/images/albums/20260607/thumbs/506d6243fa80.jpg",
+      "caption": "生活栖息2 · f/9 · 1/100s · ISO 100 · 50mm"
+    }
   },
   {
     "id": "20260531",
@@ -113,7 +197,11 @@
     "date": "2026.05.22",
     "photos": 10,
     "route": "/album/20260522/",
-    "cover": "/images/albums/20260522/thumbs/6596fec79ddf.jpg"
+    "cover": "/images/albums/20260522/thumbs/6596fec79ddf.jpg",
+    "reveal": {
+      "image": "/images/albums/20260522/thumbs/3dcbe376ad64.jpg",
+      "caption": "绿丘小店 · f/6.3 · 1/100s · ISO 160 · 50mm"
+    }
   },
   {
     "id": "20260516",
@@ -121,7 +209,11 @@
     "date": "2026.05.16",
     "photos": 15,
     "route": "/album/20260516/",
-    "cover": "/images/albums/20260516/thumbs/43b0251e8f89.jpg"
+    "cover": "/images/albums/20260516/thumbs/43b0251e8f89.jpg",
+    "reveal": {
+      "image": "/images/albums/20260516/thumbs/bda5241b6a4f.jpg",
+      "caption": "丛中杨浦大桥 · f/11 · 1/320s · ISO 100 · 32mm"
+    }
   },
   {
     "id": "20260510",
@@ -129,7 +221,11 @@
     "date": "2026.05.10",
     "photos": 9,
     "route": "/album/20260510/",
-    "cover": "/images/albums/20260510/thumbs/cdb054f7dcc2.jpg"
+    "cover": "/images/albums/20260510/thumbs/cdb054f7dcc2.jpg",
+    "reveal": {
+      "image": "/images/albums/20260510/thumbs/55e7160bba67.jpg",
+      "caption": "苏州河畔的房子 · f/10 · 1/320s · ISO 160 · 32mm"
+    }
   },
   {
     "id": "20250514",
